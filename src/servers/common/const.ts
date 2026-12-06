@@ -1,0 +1,1 @@
+export const GENSHIN_ACHIEVEMENT_TEMPLATE_API_URL = 'https://gi.yatta.moe/api/v2/JP/achievement';
