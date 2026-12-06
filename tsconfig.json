@@ -16,7 +16,9 @@
     "allowUnusedLabels": true,                        /* Disable error reporting for unused labels. */
     "allowUnreachableCode": true,
     "paths": {
+      "@servers/adapters/*": ["./src/servers/adapters/*"],
       "@servers/common/*": ["./src/servers/common/*"],
+      "@servers/domains/*": ["./src/servers/domains/*"],
       "@servers/handlers/*": ["./src/servers/handlers/*"],
       "@servers/services/*": ["./src/servers/services/*"]
     }

@@ -1,19 +1,27 @@
-export type AchievementTemplateApiResponse = {
-    data: Record<`${number}`, AchievementCategory>;
+export type Achievement = {
+    id         : number;
+    category_id: number;
+    title      : string;
+    description: string;
+    completed  : boolean;
 };
 
-type AchievementCategory = {
+export type AchievementTemplateApiResponse = {
+    data: Record<`${number}`, AchievementTemplateCategory>;
+};
+
+type AchievementTemplateCategory = {
     id: number;
     name: string;
-    achievementList: Achievement[];
+    achievementList: AchievementTemplate[];
 };
 
-type Achievement = {
+type AchievementTemplate = {
     id: number;
-    details: AchievementDetail[];
+    details: AchievementTemplateDetail[];
 };
 
-type AchievementDetail = {
+type AchievementTemplateDetail = {
     id: number;
     title: string;
     description: string;

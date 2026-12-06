@@ -1,8 +1,17 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { GENSHIN_ACHIEVEMENT_TEMPLATE_API_URL } from '@servers/common/const.js';
-import { AchievementTemplateApiResponse } from '@servers/common/types.js';
+import {AchievementTemplateApiResponse, UIAFAchievementList} from '@servers/common/types.js';
 
 export async function importAchievementTemplate (): Promise<void | AchievementTemplateApiResponse> {
+    const achievementTemplate = await requestAchievementTemplateApi();
+    const uiafAchievement = await decodeUIAFJsonAchievement();
+
+    // adapter に渡して format → DB
+    console.log(achievementTemplate);
+    console.log(uiafAchievement);
+}
+
+async function requestAchievementTemplateApi (): Promise<void | AchievementTemplateApiResponse> {
     const requestOptions = {
         url   : GENSHIN_ACHIEVEMENT_TEMPLATE_API_URL,
         method: 'GET',
@@ -20,4 +29,8 @@ async function axiosRequest<T> (requestOptions: AxiosRequestConfig): Promise<voi
                 console.log(e.message);
             }
         );
+}
+
+async function decodeUIAFJsonAchievement (): Promise<void | UIAFAchievementList> {
+    return {} as UIAFAchievementList;
 }
