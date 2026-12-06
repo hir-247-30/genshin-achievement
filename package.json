@@ -12,13 +12,15 @@
   },
   "license": "ISC",
   "author": "hir-247-30",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "import": "npx tsx src/servers/handlers/import.ts",
+    "lint": "npx eslint . --ignore-pattern \"**/*.js\" --fix --ext .ts ",
+    "test": "npx tsc --noEmit && npx eslint . --ignore-pattern \"**/*.js\" --ext .ts"
   },
   "devDependencies": {
     "@tsconfig/recommended": "^1.0.14",
@@ -26,13 +28,11 @@
     "dotenv": "^16.6.1",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
-    "install": "^0.13.0",
-    "npm": "^9.6.2",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
-    "axios": "^1.22.0"
+    "axios": "^1.22.0",
+    "tsx": "^4.23.15"
   }
 }
